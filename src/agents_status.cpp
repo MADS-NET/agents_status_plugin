@@ -42,7 +42,8 @@ public:
 
   // Implement the actual functionality here
   return_type load_data(json const &input, string topic = "", vector<unsigned char> const *blob = nullptr) override {
-    if (topic != "agent_event") {
+    // METADATA_TOPIC since MADS 3.1 (plugins do not see mads.hpp)
+    if (topic != ":agent_event") {
       _error = "Unexpected topic";
       return return_type::error;
     }
@@ -139,7 +140,7 @@ private:
                 |___/
 Enable the class as plugin
 */
-INSTALL_SINK_DRIVER(AgentsStatusPlugin, json)
+MADS_REGISTER_PLUGINS(AgentsStatusPlugin)
 
 /*
                   _
