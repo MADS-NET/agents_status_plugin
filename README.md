@@ -4,7 +4,9 @@ This is a Sink plugin for [MADS](https://github.com/MADS-NET/MADS).
 
 This plugin keeps track of launched agents and of their current status.
 
-> This plugin has been updated for MADS v2
+> This plugin requires MADS v3.1 or later (plugin protocol P9). When upgrading
+> from an earlier version, rebuild the plugin and change `sub_topic` in the INI
+> file from `"agent_event"` to `":agent_event"`.
 
 ## Supported platforms
 
@@ -41,7 +43,7 @@ The plugin supports the following **mandatory** settings in the INI file:
 ```ini
 [agents_status]
 silent = true
-sub_topic = ["agent_event"]
+sub_topic = [":agent_event"]
 ```
 
 
